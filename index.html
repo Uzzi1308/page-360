@@ -1,0 +1,537 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>360 Spray Paint | Aerosoles, colores y maquila</title>
+    <script>
+      window.tailwind = window.tailwind || {};
+      window.tailwind.config = {
+        theme: {
+          extend: {
+            fontFamily: {
+              sans: ["Inter", "Arial", "Helvetica", "sans-serif"],
+              marker: ["Impact", "Arial Black", "sans-serif"]
+            }
+          }
+        }
+      };
+    </script>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="hero min-h-screen overflow-hidden px-5 py-6 text-neutral-950 md:px-12 lg:px-16">
+      <header class="relative z-20 flex items-center justify-between gap-5">
+        <a class="brand brand-logo" href="https://www.360spraypaint.net/" aria-label="360 Spray Paint">
+          <img src="./assets/logo.png" alt="360 Spray Paint" />
+        </a>
+        <nav class="hidden items-center gap-12 text-sm font-black uppercase tracking-wide text-neutral-500 md:flex">
+          <a class="active-nav text-neutral-950" href="#">Inicio</a>
+          <a href="#productos">Productos</a>
+          <a href="#galeria">Galeria</a>
+          <a href="#mayoristas">Mayoristas</a>
+          <a href="#sucursales">Sucursales</a>
+        </nav>
+        <button class="cart-btn icon-only" aria-label="Abrir carrito">
+          <svg aria-hidden="true" viewBox="0 0 24 24" class="h-5 w-5">
+            <path d="M6.4 7h12l-1.2 8.4H8L6.4 7Z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" />
+            <path d="M4 5h2.2l.6 2" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" />
+            <circle cx="9" cy="19" r="1.25" fill="currentColor" />
+            <circle cx="16.5" cy="19" r="1.25" fill="currentColor" />
+          </svg>
+          <span class="cart-count-badge" data-cart-count>0</span>
+        </button>
+      </header>
+
+      <section class="relative z-10 grid min-h-[calc(100vh-92px)] grid-cols-1 items-center gap-8 pt-10 lg:grid-cols-[minmax(0,1.05fr)_minmax(420px,0.85fr)_minmax(260px,0.5fr)] lg:pt-0">
+        <div class="copy-block relative z-10">
+          <div class="headline asset-headline" aria-label="Spray 360 Paint">
+            <img class="title-background-mark" src="./assets/title-background.png" alt="" aria-hidden="true" />
+            <img class="title-hero-art" src="./assets/title-hero.png" alt="Spray 360 Paint" />
+          </div>
+
+          <p class="hero-title-copy mt-8 max-w-[340px] text-[clamp(1.25rem,2vw,2rem)] leading-tight text-neutral-900 md:mt-10">
+            Pinturas en aerosol para alto rendimiento, cobertura intensa y acabados listos para creadores.
+          </p>
+
+        </div>
+
+        <div class="can-stage relative z-0 min-h-[520px] lg:min-h-[760px]" aria-label="Interactive 3D spray paint can">
+          <img class="can-poster" src="./assets/can-hero.png" alt="Lata 360 Spray Paint" />
+          <!--
+            3D can preview kept for later.
+            Uncomment this canvas and re-enable initHeroCan() in app.js to restore the interactive Three.js can.
+          <canvas id="canCanvas"></canvas>
+          -->
+          <div class="shadow-ellipse"></div>
+        </div>
+
+        <aside class="side-panel relative z-10 grid gap-9 justify-self-stretch md:grid-cols-2 lg:block">
+          <a class="drop-card mx-auto block w-full max-w-[280px]" href="https://www.360spraypaint.net/productos">
+            <img class="product-media" src="https://static.wixstatic.com/media/e2d371_0724d77021b34254a41b1818c60b0e10%7Emv2.png/v1/fit/w_2500,h_1330,al_c/e2d371_0724d77021b34254a41b1818c60b0e10%7Emv2.png" alt="Banner de producto 360 Spray Paint" />
+            <div class="mt-5 flex items-end justify-between gap-5">
+              <div>
+                <div class="text-2xl font-black uppercase">Aerosoles</div>
+                <div class="text-xl text-neutral-600">colores y valvulas</div>
+              </div>
+              <span class="text-3xl leading-none">→</span>
+            </div>
+          </a>
+
+          <a class="shop-splat mx-auto mt-4 flex h-40 w-40 items-center justify-center text-2xl font-black uppercase text-white md:mt-16" href="./catalogo.html" aria-label="Ir al catalogo">
+            <img src="./assets/icon-shop.png" alt="Shop" />
+          </a>
+        </aside>
+      </section>
+    </main>
+
+    <section id="productos" class="products-section px-5 py-16 md:px-12 lg:px-16">
+      <div class="product-layout mx-auto grid max-w-7xl gap-10 lg:grid-cols-[minmax(280px,.58fr)_minmax(0,1.42fr)] lg:items-start">
+        <div class="products-copy">
+          <p class="section-kicker">Vista rapida</p>
+          <h2 class="section-title">Arma tu kit <span class="spray-360">360</span></h2>
+          <p class="products-lead">
+            Explora una muestra de latas, valvulas y colores. En el catalogo eliges modelo, tono, cantidad y carrito.
+          </p>
+
+          <div class="product-tabs" role="tablist" aria-label="Categorias de producto">
+            <button class="product-tab is-active" type="button" role="tab" aria-selected="true" data-category="aerosoles">
+              Aerosoles
+            </button>
+            <button class="product-tab" type="button" role="tab" aria-selected="false" data-category="puntas">
+              Valvulas
+            </button>
+            <button class="product-tab" type="button" role="tab" aria-selected="false" data-category="colores">
+              Colores
+            </button>
+          </div>
+          <a class="catalog-link" href="./catalogo.html">Ver catalogo completo</a>
+        </div>
+
+        <div class="product-panels">
+          <div class="product-panel is-active" data-panel="aerosoles">
+            <article class="product-card home-can-card">
+              <a class="product-hit" href="./catalogo.html#aerosoles" aria-label="Ver 360 acabado mate en catalogo"></a>
+              <span class="finish-badge">Mate</span>
+              <img src="https://static.wixstatic.com/media/e2d371_91a80413b5ce47ba953f176812712991~mv2.png/v1/fill/w_326,h_840,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/360%20crop%20can%20only%202019.png" alt="360 acabado mate 400 ml" />
+              <div class="home-can-info">
+                <span>360 acabado mate 400 ml</span>
+                <h3>Mate</h3>
+                <p>Acabado mate para cobertura intensa y capas limpias.</p>
+                <div class="can-meta" aria-label="Caracteristicas">
+                  <span>400 ml</span>
+                  <span>Alta cobertura</span>
+                </div>
+                <div class="color-ribbon" aria-hidden="true"></div>
+                <strong>125+ colores</strong>
+                <div class="can-actions">
+                  <a href="./catalogo.html#aerosoles">Ver producto</a>
+                </div>
+              </div>
+            </article>
+            <article class="product-card home-can-card">
+              <a class="product-hit" href="./catalogo.html#aerosoles" aria-label="Ver 360 brillo en catalogo"></a>
+              <span class="finish-badge">Brillo</span>
+              <img src="https://static.wixstatic.com/media/e2d371_8e7bbb98a2174b41a1b2f8de6e923bfb~mv2.png/v1/fill/w_344,h_896,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/360%20crop%20can%20gloss%2001.png" alt="360 400 ml brillo" />
+              <div class="home-can-info">
+                <span>360 acabado brillo 400 ml</span>
+                <h3>Brillo</h3>
+                <p>Acabado brillante y resistente, ideal para exteriores.</p>
+                <div class="can-meta" aria-label="Caracteristicas">
+                  <span>400 ml</span>
+                  <span>Alta cobertura</span>
+                </div>
+                <div class="color-ribbon" aria-hidden="true"></div>
+                <strong>162+ colores</strong>
+                <div class="can-actions">
+                  <a href="./catalogo.html#aerosoles">Ver producto</a>
+                </div>
+              </div>
+            </article>
+            <article class="product-card home-can-card">
+              <a class="product-hit" href="./catalogo.html#aerosoles" aria-label="Ver 720 alta presion en catalogo"></a>
+              <span class="finish-badge">Alta presion</span>
+              <img src="https://static.wixstatic.com/media/e2d371_5884d662869843feb66c113b91bc6b73.png/v1/fill/w_271,h_881,al_c,lg_1,q_85,enc_avif,quality_auto/e2d371_5884d662869843feb66c113b91bc6b73.png" alt="720 aerosol 750 ml" />
+              <div class="home-can-info">
+                <span>720 750 ml</span>
+                <h3>Alta presion</h3>
+                <p>Formato grande para cobertura rapida y trazos potentes.</p>
+                <div class="can-meta" aria-label="Caracteristicas">
+                  <span>750 ml</span>
+                  <span>Max cobertura</span>
+                </div>
+                <div class="color-ribbon" aria-hidden="true"></div>
+                <strong>36 colores</strong>
+                <div class="can-actions">
+                  <a href="./catalogo.html#aerosoles">Ver producto</a>
+                </div>
+              </div>
+            </article>
+          </div>
+
+          <div class="product-panel compact-product-panel" data-panel="puntas">
+            <article class="product-card compact-product-card">
+              <a class="product-hit" href="./catalogo.html#valvulas" aria-label="Ver Delta Caps en catalogo"></a>
+              <img src="https://static.wixstatic.com/media/e2d371_53eb55f0752d4859b6be437c246e9d78.png/v1/fill/w_198,h_210,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/e2d371_53eb55f0752d4859b6be437c246e9d78.png" alt="Delta cap para detalles y difuminados" />
+              <div>
+                <span>Delta Caps</span>
+                <h3>Detalle limpio</h3>
+                <p>Ideal para detalles, difuminados muy limpios y delineados finos de alta calidad.</p>
+              </div>
+            </article>
+            <article class="product-card compact-product-card">
+              <a class="product-hit" href="./catalogo.html#valvulas" aria-label="Ver valvula de precision en catalogo"></a>
+              <img src="https://static.wixstatic.com/media/e2d371_fd55f2b08c6c4c9a89846e816eaf08c6.png/v1/fill/w_189,h_167,al_c,lg_1,q_85,enc_avif,quality_auto/e2d371_fd55f2b08c6c4c9a89846e816eaf08c6.png" alt="Valvula Delta Cap precision" />
+              <div>
+                <span>Control</span>
+                <h3>Detalles finos</h3>
+                <p>Entrega maximo control para detalles muy finos y difuminados locales.</p>
+              </div>
+            </article>
+            <article class="product-card compact-product-card">
+              <a class="product-hit" href="./catalogo.html#valvulas" aria-label="Ver valvula versatil en catalogo"></a>
+              <img src="https://static.wixstatic.com/media/e2d371_d54a2724308d48c792e8046421e80fad.png/v1/fill/w_208,h_202,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/e2d371_d54a2724308d48c792e8046421e80fad.png" alt="Valvula versatil para rellenos y delineados" />
+              <div>
+                <span>Versatil</span>
+                <h3>Relleno y linea</h3>
+                <p>Perfecta para rellenos, difuminar y delinear con una misma valvula.</p>
+              </div>
+            </article>
+          </div>
+
+          <div class="product-panel" data-panel="colores">
+            <article class="color-grid-card">
+              <a class="product-hit" href="./catalogo.html#colores" aria-label="Ver catalogo de colores"></a>
+              <div class="japanese-color-grid" aria-hidden="true">
+                <span style="--swatch:#d70d16"><b>Rojo</b></span>
+                <span style="--swatch:#f37121"><b>Naranja</b></span>
+                <span style="--swatch:#ffd21f"><b>Amarillo</b></span>
+                <span style="--swatch:#0f9d58"><b>Verde</b></span>
+                <span style="--swatch:#008fd3"><b>Azul</b></span>
+                <span style="--swatch:#2a4bd7"><b>Indigo</b></span>
+                <span style="--swatch:#7a2bbf"><b>Violeta</b></span>
+                <span style="--swatch:#ef4aa8"><b>Rosa</b></span>
+                <span style="--swatch:#111111"><b>Negro</b></span>
+                <span style="--swatch:#ffffff"><b>Blanco</b></span>
+                <span style="--swatch:#9f9f9f"><b>Gris</b></span>
+                <span style="--swatch:#7a4d2a"><b>Tierra</b></span>
+              </div>
+              <div>
+                <span>Carta de colores</span>
+                <h3>Mate y brillo</h3>
+                <p>Vista previa de tonos. En el catalogo podras filtrar por acabado y agregar al carrito.</p>
+              </div>
+            </article>
+            <article class="color-grid-card color-note-card">
+              <a class="product-hit" href="./catalogo.html#colores" aria-label="Ver colores mate"></a>
+              <div>
+                <span>Acabado</span>
+                <h3>Mate</h3>
+                <p>Colores de acabado mate para capas limpias y textura suave.</p>
+              </div>
+            </article>
+            <article class="color-grid-card color-note-card dark">
+              <a class="product-hit" href="./catalogo.html#colores" aria-label="Ver colores brillo"></a>
+              <div>
+                <span>Acabado</span>
+                <h3>Brillo</h3>
+                <p>Tonos con mayor reflejo para piezas, señalizacion y contrastes.</p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="galeria" class="gallery-section px-5 py-16 md:px-12 lg:px-16">
+      <div class="mx-auto max-w-7xl">
+        <div class="mb-9 flex flex-col justify-between gap-5 md:flex-row md:items-end">
+          <div>
+            <p class="section-kicker">Galeria oficial</p>
+            <h2 class="section-title">Producto, color y cultura aerosol</h2>
+          </div>
+        </div>
+
+        <div class="marquee-gallery" aria-label="Galeria de 360 Spray Paint">
+          <div class="marquee-row marquee-left">
+            <div class="marquee-track">
+              <article class="gallery-tile">
+                <img loading="lazy" src="https://static.wixstatic.com/media/e2d371_28e1e69c97484951b366e83f3af2d7d5.jpg" alt="Exhibidor de aerosoles 360 Spray Paint" />
+              </article>
+              <article class="gallery-tile">
+                <img loading="lazy" src="https://static.wixstatic.com/media/e2d371_f979472fb358470780b99f09a5033da3.jpg" alt="Producto 360 Spray Paint en tienda" />
+              </article>
+              <article class="gallery-tile">
+                <img loading="lazy" src="https://static.wixstatic.com/media/e2d371_6e6418002afb43e4ab6a62af8ffe35b1.jpg" alt="Latas 360 Spray Paint" />
+              </article>
+              <article class="gallery-tile">
+                <img loading="lazy" src="https://static.wixstatic.com/media/e2d371_c087e303cce1442eaaae7306a7cea0b0.jpg" alt="Productos 360 Spray Paint" />
+              </article>
+              <article class="gallery-tile">
+                <img loading="lazy" src="https://static.wixstatic.com/media/e2d371_be996721ac2b471bb2eecf61b9b0d9b1.jpg" alt="Detalle de productos 360 Spray Paint" />
+              </article>
+              <article class="gallery-tile" aria-hidden="true">
+                <img loading="lazy" src="https://static.wixstatic.com/media/e2d371_28e1e69c97484951b366e83f3af2d7d5.jpg" alt="" />
+              </article>
+              <article class="gallery-tile" aria-hidden="true">
+                <img loading="lazy" src="https://static.wixstatic.com/media/e2d371_f979472fb358470780b99f09a5033da3.jpg" alt="" />
+              </article>
+              <article class="gallery-tile" aria-hidden="true">
+                <img loading="lazy" src="https://static.wixstatic.com/media/e2d371_6e6418002afb43e4ab6a62af8ffe35b1.jpg" alt="" />
+              </article>
+              <article class="gallery-tile" aria-hidden="true">
+                <img loading="lazy" src="https://static.wixstatic.com/media/e2d371_c087e303cce1442eaaae7306a7cea0b0.jpg" alt="" />
+              </article>
+              <article class="gallery-tile" aria-hidden="true">
+                <img loading="lazy" src="https://static.wixstatic.com/media/e2d371_be996721ac2b471bb2eecf61b9b0d9b1.jpg" alt="" />
+              </article>
+            </div>
+          </div>
+
+          <div class="marquee-row marquee-right">
+            <div class="marquee-track">
+              <article class="gallery-tile">
+                <img loading="lazy" src="https://static.wixstatic.com/media/e2d371_be996721ac2b471bb2eecf61b9b0d9b1.jpg" alt="Detalle de productos 360 Spray Paint" />
+              </article>
+              <article class="gallery-tile">
+                <img loading="lazy" src="https://static.wixstatic.com/media/e2d371_c087e303cce1442eaaae7306a7cea0b0.jpg" alt="Productos 360 Spray Paint" />
+              </article>
+              <article class="gallery-tile">
+                <img loading="lazy" src="https://static.wixstatic.com/media/e2d371_6e6418002afb43e4ab6a62af8ffe35b1.jpg" alt="Latas 360 Spray Paint" />
+              </article>
+              <article class="gallery-tile">
+                <img loading="lazy" src="https://static.wixstatic.com/media/e2d371_f979472fb358470780b99f09a5033da3.jpg" alt="Producto 360 Spray Paint en tienda" />
+              </article>
+              <article class="gallery-tile">
+                <img loading="lazy" src="https://static.wixstatic.com/media/e2d371_28e1e69c97484951b366e83f3af2d7d5.jpg" alt="Exhibidor de aerosoles 360 Spray Paint" />
+              </article>
+              <article class="gallery-tile" aria-hidden="true">
+                <img loading="lazy" src="https://static.wixstatic.com/media/e2d371_be996721ac2b471bb2eecf61b9b0d9b1.jpg" alt="" />
+              </article>
+              <article class="gallery-tile" aria-hidden="true">
+                <img loading="lazy" src="https://static.wixstatic.com/media/e2d371_c087e303cce1442eaaae7306a7cea0b0.jpg" alt="" />
+              </article>
+              <article class="gallery-tile" aria-hidden="true">
+                <img loading="lazy" src="https://static.wixstatic.com/media/e2d371_6e6418002afb43e4ab6a62af8ffe35b1.jpg" alt="" />
+              </article>
+              <article class="gallery-tile" aria-hidden="true">
+                <img loading="lazy" src="https://static.wixstatic.com/media/e2d371_f979472fb358470780b99f09a5033da3.jpg" alt="" />
+              </article>
+              <article class="gallery-tile" aria-hidden="true">
+                <img loading="lazy" src="https://static.wixstatic.com/media/e2d371_28e1e69c97484951b366e83f3af2d7d5.jpg" alt="" />
+              </article>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="mayoristas" class="wholesale-section px-5 py-16 md:px-12 lg:px-16">
+      <div class="wholesale-layout mx-auto max-w-7xl">
+        <div class="wholesale-copy">
+          <p class="section-kicker">Mayoristas</p>
+          <h2>Distribuye <span class="spray-360">360</span> Spray Paint</h2>
+          <p>
+            Si buscas comprar por volumen, surtir una tienda, desarrollar una linea maquilada o cotizar producto para proyectos especiales, cuentanos que necesitas y nuestro equipo te contactara.
+          </p>
+          <div class="wholesale-points" aria-label="Beneficios para mayoristas">
+            <span>Volumen</span>
+            <span>Maquila</span>
+            <span>Distribucion</span>
+          </div>
+          <a href="#formulario-mayoristas">Solicitar informacion</a>
+        </div>
+
+        <form id="formulario-mayoristas" class="wholesale-form" action="#" method="post">
+          <div class="form-row">
+            <label>
+              Nombre
+              <input type="text" name="nombre" placeholder="Tu nombre" required />
+            </label>
+            <label>
+              Empresa
+              <input type="text" name="empresa" placeholder="Nombre comercial" />
+            </label>
+          </div>
+          <div class="form-row">
+            <label>
+              Telefono
+              <input type="tel" name="telefono" placeholder="+52" required />
+            </label>
+            <label>
+              Correo
+              <input type="email" name="correo" placeholder="correo@empresa.com" required />
+            </label>
+          </div>
+          <label>
+            Tipo de solicitud
+            <select name="tipo" required>
+              <option value="">Selecciona una opcion</option>
+              <option>Compra por mayoreo</option>
+              <option>Distribucion</option>
+              <option>Maquila / marca privada</option>
+              <option>Proyecto industrial</option>
+            </select>
+          </label>
+          <label>
+            Mensaje
+            <textarea name="mensaje" rows="4" placeholder="Volumen estimado, ciudad, productos de interes o detalles del proyecto"></textarea>
+          </label>
+          <button type="submit">Enviar solicitud</button>
+          <p class="form-status" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+
+    <section id="sucursales" class="stores-section px-5 py-16 md:px-12 lg:px-16">
+      <div class="stores-layout mx-auto max-w-[1500px]">
+        <div class="stores-heading">
+          <p class="section-kicker">Sucursales</p>
+          <h2>Encuentra <span class="spray-360">360</span> cerca de ti</h2>
+          <p>Presencia en tiendas, galerias y puntos de distribucion para conseguir aerosoles, valvulas y color 360.</p>
+        </div>
+
+        <div class="stores-finder">
+          <div class="stores-list" aria-label="Lista de sucursales 360 Spray Paint">
+            <article class="store-region featured">
+              <span>Mexico</span>
+              <button class="store-item is-active" type="button" data-store="360 Store CDMX" data-map="360 Store CDMX 360 Spray Paint">
+                <strong>360 Store CDMX</strong>
+                <small>Ciudad de Mexico</small>
+              </button>
+              <button class="store-item" type="button" data-store="360 Store and Gallery Queretaro" data-map="360 Store and Gallery Queretaro 360 Spray Paint">
+                <strong>360 Store and Gallery Queretaro</strong>
+                <small>Queretaro</small>
+              </button>
+              <button class="store-item" type="button" data-store="360 Monterrey" data-map="360 Monterrey 360 Spray Paint">
+                <strong>360 Monterrey</strong>
+                <small>Nuevo Leon</small>
+              </button>
+              <button class="store-item" type="button" data-store="360 Leon Guanajuato" data-map="360 Leon Guanajuato 360 Spray Paint">
+                <strong>360 Leon Guanajuato</strong>
+                <small>Guanajuato</small>
+              </button>
+              <button class="store-item" type="button" data-store="360 Guadalajara" data-map="360 Guadalajara 360 Spray Paint">
+                <strong>360 Guadalajara</strong>
+                <small>Jalisco</small>
+              </button>
+              <button class="store-item" type="button" data-store="360 Chopo CDMX" data-map="360 Chopo CDMX 360 Spray Paint">
+                <strong>360 Chopo CDMX</strong>
+                <small>Ciudad de Mexico</small>
+              </button>
+              <button class="store-item" type="button" data-store="360 Aguascalientes" data-map="360 Aguascalientes 360 Spray Paint">
+                <strong>360 Aguascalientes</strong>
+                <small>Aguascalientes</small>
+              </button>
+              <button class="store-item" type="button" data-store="360 CD Neza" data-map="360 CD Neza 360 Spray Paint">
+                <strong>360 CD Neza</strong>
+                <small>Estado de Mexico</small>
+              </button>
+            </article>
+            <article class="store-region">
+              <span>Internacional</span>
+              <button class="store-item" type="button" data-store="360 California" data-map="360 California 360 Spray Paint">
+                <strong>360 California</strong>
+                <small>Estados Unidos</small>
+              </button>
+              <button class="store-item" type="button" data-store="360 Guatemala" data-map="360 Guatemala 360 Spray Paint">
+                <strong>360 Guatemala</strong>
+                <small>Guatemala</small>
+              </button>
+            </article>
+          </div>
+
+          <aside class="store-map-card" aria-live="polite">
+            <div>
+              <span>Sucursal seleccionada</span>
+              <strong id="activeStoreName">360 Store CDMX</strong>
+            </div>
+            <iframe
+              id="storeMap"
+              title="Mapa de sucursal 360 Store CDMX"
+              loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade"
+              src="https://www.google.com/maps?q=360%20Store%20CDMX%20360%20Spray%20Paint&output=embed">
+            </iframe>
+            <div id="storeMapLoader" class="store-map-loader" aria-hidden="true">
+              <div class="map-jumping-dots">
+                <span></span>
+                <span></span>
+                <span></span>
+              </div>
+              <strong>Cargando mapa</strong>
+            </div>
+            <a id="storeMapLink" href="https://www.google.com/maps/search/?api=1&query=360%20Store%20CDMX%20360%20Spray%20Paint" target="_blank" rel="noreferrer">Abrir en Google Maps</a>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section id="nosotros" class="about-section px-5 py-16 md:px-12 lg:px-16">
+      <div class="about-layout mx-auto max-w-7xl">
+        <div class="about-hero">
+          <p class="section-kicker">Sobre nosotros</p>
+          <h2>Fabricamos aerosol para quienes <span class="graffiti-no">no</span> pintan a medias.</h2>
+        </div>
+
+        <div class="about-body">
+          <p class="about-lead">
+            En 360 Spray Paint formulamos, fabricamos y envasamos pinturas en aerosol para graffiti, arte, industria y proyectos de maquila. Cada producto nace de procesos controlados, materia prima seleccionada y una busqueda constante por mejorar color, presion, cobertura y servicio.
+          </p>
+
+          <div class="about-values">
+            <article>
+              <span>Mision</span>
+              <p>Desarrollar productos de alto desempeno con procesos cuidados de principio a fin.</p>
+            </article>
+            <article>
+              <span>Vision</span>
+              <p>Seguir creando soluciones de pintura vigentes, propias y maquiladas, impulsadas por investigacion.</p>
+            </article>
+            <article>
+              <span>Compromiso</span>
+              <p>Mantener calidad y servicio en movimiento, mejorando con cada reto del cliente.</p>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="site-footer px-5 py-10 md:px-12 lg:px-16">
+      <div class="footer-layout mx-auto max-w-7xl">
+        <div class="footer-brand">
+          <a class="brand-logo" href="#" aria-label="360 Spray Paint inicio">
+            <img src="./assets/logo.png" alt="360 Spray Paint" />
+          </a>
+          <p>Color, presion y cobertura para graffiti, arte e industria.</p>
+        </div>
+
+        <nav class="footer-links" aria-label="Footer">
+          <a href="#productos">Productos</a>
+          <a href="./catalogo.html">Catalogo</a>
+          <a href="#mayoristas">Mayoristas</a>
+          <a href="#sucursales">Sucursales</a>
+          <a href="#nosotros">Sobre nosotros</a>
+        </nav>
+
+        <div class="footer-cta">
+          <span>Catalogo 360</span>
+          <p>Aerosoles, valvulas y carta de colores en un solo lugar.</p>
+          <a href="./catalogo.html">Explorar catalogo</a>
+        </div>
+      </div>
+      <div class="footer-private-note mx-auto max-w-7xl">
+        <strong>Demo visual privada desarrollada como propuesta.</strong>
+        <span>Uso, copia o reproduccion no autorizada queda sujeto a autorizacion del equipo desarrollador.</span>
+      </div>
+      <div class="footer-bottom mx-auto max-w-7xl">
+        <span>© 2026 360 Spray Paint</span>
+        <span>Hecho para color, presion y cobertura.</span>
+      </div>
+    </footer>
+
+    <script src="./cart.js"></script>
+    <script src="./app.js"></script>
+  </body>
+</html>

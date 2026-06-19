@@ -1,0 +1,633 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Catalogo | 360 Spray Paint</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="catalog-page modern-catalog">
+      <header class="catalog-header px-5 py-6 md:px-12 lg:px-16">
+        <a class="brand brand-logo" href="./index.html" aria-label="Volver al inicio">
+          <img src="./assets/logo.png" alt="360 Spray Paint" />
+        </a>
+        <nav aria-label="Catalogo">
+          <a class="is-active" href="#aerosoles">Aerosoles</a>
+          <a href="#valvulas">Valvulas</a>
+          <a href="#colores">Colores</a>
+        </nav>
+      </header>
+      <div class="cart-status" aria-live="polite">
+        <i data-lucide="shopping-cart" aria-hidden="true"></i>
+        <strong id="cartCount">0</strong>
+      </div>
+      <div id="catalogToast" class="catalog-toast" role="status" aria-live="polite"></div>
+      <aside id="colorOrderPanel" class="color-order-panel" aria-live="polite" aria-label="Configurar lata seleccionada">
+        <button type="button" class="order-panel-close" aria-label="Cerrar configurador">
+          <i data-lucide="x" aria-hidden="true"></i>
+        </button>
+        <img id="orderPanelImage" alt="" />
+        <div class="order-panel-copy">
+          <span>Lata seleccionada</span>
+          <strong id="orderPanelProduct">Selecciona una lata</strong>
+          <p id="orderPanelColor">Elige un color disponible</p>
+        </div>
+        <div class="order-panel-actions">
+          <div class="quantity-stepper" aria-label="Cantidad">
+            <button type="button" id="qtyMinus" aria-label="Restar lata">-</button>
+            <output id="qtyValue" aria-live="polite">1</output>
+            <button type="button" id="qtyPlus" aria-label="Agregar lata">+</button>
+          </div>
+          <div class="order-panel-swatch" id="orderPanelSwatch" aria-hidden="true"></div>
+          <button type="button" id="panelAddCart" class="panel-add-cart">Agregar</button>
+        </div>
+      </aside>
+
+      <section class="catalog-hero px-5 pb-12 pt-8 md:px-12 lg:px-16">
+        <div class="catalog-hero-inner">
+          <div class="catalog-hero-copy">
+            <p class="section-kicker">Catalogo completo</p>
+            <h1>Aerosoles, valvulas y colores</h1>
+            <div class="catalog-hero-pills" aria-label="Resumen del catalogo">
+              <span>162 tonos</span>
+              <span>Mate / brillo</span>
+              <span>Caps precision</span>
+            </div>
+          </div>
+          <div class="catalog-hero-feature">
+            <img src="https://static.wixstatic.com/media/e2d371_91a80413b5ce47ba953f176812712991~mv2.png/v1/fill/w_326,h_840,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/360%20crop%20can%20only%202019.png" alt="Lata 360 Spray Paint" />
+            <p>Explora la linea 360, elige caps para tu trazo y arma tu paleta por familia de color.</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="aerosoles" class="catalog-band px-5 py-12 md:px-12 lg:px-16">
+        <div class="catalog-heading">
+          <p class="section-kicker">Aerosoles</p>
+          <h2>Latas <span class="spray-360">360</span></h2>
+        </div>
+        <div class="catalog-grid">
+          <article class="catalog-item aerosol-card" data-product-card="mate">
+            <img src="https://static.wixstatic.com/media/e2d371_91a80413b5ce47ba953f176812712991~mv2.png/v1/fill/w_326,h_840,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/360%20crop%20can%20only%202019.png" alt="360 acabado mate 400 ml" />
+            <h3><span class="spray-360">360</span> Mate 400 ml</h3>
+            <p>Entrada hembra, presion regulable, 125 colores.</p>
+            <button data-select-product="mate">Elegir color</button>
+          </article>
+          <article class="catalog-item aerosol-card" data-product-card="brillo">
+            <img src="https://static.wixstatic.com/media/e2d371_8e7bbb98a2174b41a1b2f8de6e923bfb~mv2.png/v1/fill/w_344,h_896,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/360%20crop%20can%20gloss%2001.png" alt="360 brillo 400 ml" />
+            <h3><span class="spray-360">360</span> Brillo 400 ml</h3>
+            <p>Entrada hembra, presion regulable, 162 colores.</p>
+            <button data-select-product="brillo">Elegir color</button>
+          </article>
+          <article class="catalog-item aerosol-card" data-product-card="alta-presion">
+            <img src="https://static.wixstatic.com/media/e2d371_5884d662869843feb66c113b91bc6b73.png/v1/fill/w_271,h_881,al_c,lg_1,q_85,enc_avif,quality_auto/e2d371_5884d662869843feb66c113b91bc6b73.png" alt="720 750 ml" />
+            <h3>720 750 ml</h3>
+            <p>Alta presion para cobertura rapida.</p>
+            <button data-select-product="alta-presion">Elegir color</button>
+          </article>
+          <article class="catalog-item aerosol-card" data-product-card="micro">
+            <img src="https://static.wixstatic.com/media/e2d371_e553f12884814542acc4c6432bac324c.png/v1/fill/w_141,h_266,al_c,lg_1,q_85,enc_avif,quality_auto/e2d371_e553f12884814542acc4c6432bac324c.png" alt="360 Micro 30 ml" />
+            <h3><span class="spray-360">360</span> Micro 30 ml</h3>
+            <p>Formato portatil de 6.5 cm.</p>
+            <button data-select-product="micro">Elegir color</button>
+          </article>
+        </div>
+      </section>
+
+      <section id="valvulas" class="catalog-band px-5 py-12 md:px-12 lg:px-16">
+        <div class="catalog-heading">
+          <p class="section-kicker">Valvulas</p>
+          <h2>Delta Caps</h2>
+        </div>
+        <div class="catalog-grid caps-grid">
+          <article class="catalog-item">
+            <img src="https://static.wixstatic.com/media/e2d371_53eb55f0752d4859b6be437c246e9d78.png/v1/fill/w_198,h_210,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/e2d371_53eb55f0752d4859b6be437c246e9d78.png" alt="Delta Cap detalle" />
+            <h3>Detalle limpio</h3>
+            <p>Difuminados limpios y delineados finos.</p>
+            <button data-add-cart>Agregar al carrito</button>
+          </article>
+          <article class="catalog-item">
+            <img src="https://static.wixstatic.com/media/e2d371_d54a2724308d48c792e8046421e80fad.png/v1/fill/w_208,h_202,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/e2d371_d54a2724308d48c792e8046421e80fad.png" alt="Delta Cap versatil" />
+            <h3>Versatil</h3>
+            <p>Relleno, difuminado y delineado.</p>
+            <button data-add-cart>Agregar al carrito</button>
+          </article>
+          <article class="catalog-item">
+            <img src="https://static.wixstatic.com/media/e2d371_447183f7768a4129833ca2bced73113f.png/v1/fill/w_185,h_171,al_c,lg_1,q_85,enc_avif,quality_auto/e2d371_447183f7768a4129833ca2bced73113f.png" alt="Delta Cap wide" />
+            <h3>Wide</h3>
+            <p>Rellenos grandes y delineados gruesos.</p>
+            <button data-add-cart>Agregar al carrito</button>
+          </article>
+        </div>
+      </section>
+
+      <section id="colores" class="catalog-band px-5 py-12 md:px-12 lg:px-16">
+        <div class="catalog-heading">
+          <p class="section-kicker">Colores</p>
+          <h2>Carta de colores <span class="spray-360">360</span></h2>
+        </div>
+        <div class="color-builder" aria-live="polite">
+          <img id="selectedProductImage" alt="" hidden />
+          <div>
+            <span>Configurando</span>
+            <strong id="selectedProductLabel">360 Mate 400 ml</strong>
+            <small id="selectedColorLabel">Selecciona un color disponible</small>
+          </div>
+          <button id="configuredAddCart" type="button" disabled>Agregar lata configurada</button>
+        </div>
+        <div id="catalogColorChart" class="real-color-chart" aria-label="Carta de colores 360"></div>
+      </section>
+    </main>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script src="./cart.js"></script>
+    <script>
+      initPreviewProtection();
+      window.lucide?.createIcons();
+
+      function initPreviewProtection() {
+        const blockedKeys = new Set(["F12"]);
+
+        document.addEventListener("contextmenu", (event) => {
+          event.preventDefault();
+        });
+
+        document.addEventListener("dragstart", (event) => {
+          if (event.target?.closest?.("img")) event.preventDefault();
+        });
+
+        document.addEventListener("selectstart", (event) => {
+          if (!event.target?.closest?.("input, textarea, select")) event.preventDefault();
+        });
+
+        document.addEventListener("keydown", (event) => {
+          const key = event.key.toLowerCase();
+          const isCtrlOrMeta = event.ctrlKey || event.metaKey;
+          const blockedShortcut =
+            blockedKeys.has(event.key) ||
+            (isCtrlOrMeta && (key === "u" || key === "s")) ||
+            (isCtrlOrMeta && event.shiftKey && (key === "i" || key === "j" || key === "c"));
+
+          if (!blockedShortcut) return;
+          event.preventDefault();
+          event.stopPropagation();
+        }, true);
+      }
+
+      const catalogHeader = document.querySelector(".catalog-header");
+      function updateCatalogHeader() {
+        catalogHeader?.classList.toggle("is-scrolled", window.scrollY > 56);
+      }
+      updateCatalogHeader();
+      window.addEventListener("scroll", updateCatalogHeader, { passive: true });
+
+      const catalogNavLinks = Array.from(document.querySelectorAll(".catalog-header nav a"));
+      const catalogSections = catalogNavLinks
+        .map((link) => document.querySelector(link.getAttribute("href")))
+        .filter(Boolean);
+
+      function setActiveCatalogNav(sectionId) {
+        catalogNavLinks.forEach((link) => {
+          link.classList.toggle("is-active", link.getAttribute("href") === `#${sectionId}`);
+        });
+      }
+
+      if ("IntersectionObserver" in window) {
+        const navObserver = new IntersectionObserver((entries) => {
+          const visible = entries
+            .filter((entry) => entry.isIntersecting)
+            .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
+          if (visible?.target?.id) setActiveCatalogNav(visible.target.id);
+        }, {
+          rootMargin: "-28% 0px -58% 0px",
+          threshold: [0.08, 0.2, 0.36]
+        });
+
+        catalogSections.forEach((section) => navObserver.observe(section));
+      }
+
+      catalogNavLinks.forEach((link) => {
+        link.addEventListener("click", () => {
+          const sectionId = link.getAttribute("href")?.slice(1);
+          if (sectionId) setActiveCatalogNav(sectionId);
+        });
+      });
+
+      let selectedProductId = null;
+      let selectedColor = null;
+      let selectedQuantity = 1;
+      const colorCatalog = [
+        { title: "Calidos / rosas", colors: [
+          ["RE/20", "Marfil", "#f8f3bd"], ["RE/23", "Malta", "#fbd46a"], ["RE/22", "Abeja", "#f7ba11"], ["RE/21", "Sol", "#fee51a"], ["RE/89", "Genio", "#fbbf2c"], ["RE/100", "Otono", "#b38400"], ["RE/101", "Taipan", "#705b00"], ["RE/102", "Durazno", "#f7d49c"], ["RE/103", "Melon", "#f4b673"], ["RE/29", "Paraiso", "#ee9447"], ["RE/104", "Bufalo", "#b75f07"], ["RE/27", "Ladrillo", "#a73920"], ["RE/28", "Terracota", "#8a341d"], ["RE/24", "Girasol", "#f3920c"], ["RE/25", "Fenix", "#ec6b25"], ["RE/26", "Papaya", "#ea580c"], ["RE/105", "Mamey", "#e82636"], ["RE/106", "Granada", "#e50040"], ["RE/45", "Catarina", "#df0541"], ["RE/46", "Bermellon", "#901241"], ["RE/47", "Marron", "#5d2027"], ["RE/107", "Malvavisco", "#f1bad7"], ["RE/40", "Suspiro", "#e99ac2"], ["RE/41", "Suave", "#d5609f"], ["RE/42", "Rosa", "#c8308b"], ["RE/43", "Corazon", "#bc0275"], ["RE/44", "Tulipan", "#cd035f"]
+        ]},
+        { title: "Violetas / grises", colors: [
+          ["RE/160", "Vudu", "#d4b8ce"], ["RE/161", "Magia", "#a987a8"], ["RE/162", "Hechizo", "#a07e9e"], ["RE/163", "Conjuro", "#90738f"], ["RE/164", "Bruja", "#682c58"], ["RE/60", "Loto", "#dfddea"], ["RE/61", "Lila", "#c3c4e0"], ["RE/62", "Orquidea", "#ad9ec7"], ["RE/63", "Samurai", "#9f7ab0"], ["RE/64", "Shuriken", "#7c4c96"], ["RE/65", "Zarzamora", "#642d83"], ["RE/66", "Mamba", "#412b7c"], ["RE/96", "Bugambilia", "#68204e"], ["RE/97", "Violeta", "#693379"], ["RE/98", "Paleta", "#95559a"], ["RE/99", "Helado", "#ba8ebb"], ["RE/48", "Merlot", "#6d0848"], ["RE/49", "Tentacion", "#6f1664"], ["RE/115", "Malbec", "#7e1c73"], ["RE/67", "Sirak", "#362a5c"], ["RE/68", "Katana", "#524782"], ["RE/69", "Shogun", "#9190ae"], ["RE/116", "Bushido", "#bdbdd5"], ["RE/117", "Pinole", "#d8d0ce"], ["RE/118", "Polvo", "#c4b8b8"], ["RE/119", "Rata", "#b1a4a5"], ["RE/120", "Ceniza", "#847474"]
+        ]},
+        { title: "Neutros / tierra", colors: [
+          ["RE/80", "Hueso", "#ffdfa6"], ["RE/81", "Macadamia", "#f5d19d"], ["RE/82", "Nuez", "#edbe70"], ["RE/88", "Mostaza", "#ce8502"], ["RE/130", "Vainilla", "#fee5be"], ["RE/131", "Trigo", "#fde2c7"], ["RE/132", "Goby", "#fac193"], ["RE/133", "Duna", "#ebb78d"], ["RE/134", "Sonora", "#b7846f"], ["RE/135", "Sahara", "#9e7063"], ["RE/136", "Tostado", "#43251b"], ["RE/83", "Montana", "#713422"], ["RE/137", "Sorgo", "#efbeb7"], ["RE/138", "Centeno", "#e1b1a5"], ["RE/139", "Arena", "#d3a59b"], ["RE/140", "Celaya", "#814739"], ["RE/84", "Terremoto", "#713228"], ["RE/85", "Tronco", "#562f27"], ["RE/86", "Tabaco", "#4d2b21"], ["RE/87", "Abismo", "#2e170f"], ["RE/90", "Blanco", "#ffffff"], ["RE/141", "Marmol", "#e9e9e9"], ["RE/91", "Hormigon", "#d6d6d6"], ["RE/92", "Acero", "#c1bfc0"], ["RE/93", "Lobo", "#9d9d9d"], ["RE/94", "Escarabajo", "#706e6f"], ["RE/95", "Negro", "#000000"]
+        ]},
+        { title: "Verdes / turquesas", colors: [
+          ["RE/50", "Pepino", "#c9dd88"], ["RE/51", "Lechuga", "#b7d595"], ["RE/52", "Habanero", "#afca0a"], ["RE/53", "Mantiz", "#93c01f"], ["RE/54", "Grillo", "#76b629"], ["RE/55", "Rana", "#23a638"], ["RE/56", "Bonzai", "#009438"], ["RE/57", "Cocodrilo", "#0b3e2f"], ["RE/121", "Aceituna", "#a49900"], ["RE/59", "Yoda", "#969402"], ["RE/58", "Canon", "#6c7603"], ["RE/126", "Olivo", "#34510e"], ["RE/123", "Chayote", "#a2ca81"], ["RE/124", "Lirio", "#7eb45e"], ["RE/125", "Nopal", "#70964b"], ["RE/122", "Espinaca", "#5a612f"], ["RE/127", "Rafaga", "#9fd8e2"], ["RE/70", "Brisa", "#86cbd0"], ["RE/71", "Menta", "#60bfb9"], ["RE/72", "Boreal", "#26b4a6"], ["RE/73", "Nautilus", "#0ba991"], ["RE/128", "Verne", "#056963"], ["RE/129", "Montebello", "#83c9db"], ["RE/76", "Laguna", "#00a6c7"], ["RE/75", "Agua", "#00909f"], ["RE/74", "Lago", "#00727f"], ["RE/79", "Selva", "#1a5859"]
+        ]},
+        { title: "Azules / especiales", colors: [
+          ["RE/108", "Glaciar", "#95d4f5"], ["RE/30", "Everest", "#23b6e2"], ["RE/31", "Lluvia", "#00a3d9"], ["RE/32", "Cielo", "#0085c3"], ["RE/33", "Planeta", "#0176b8"], ["RE/34", "Trueno", "#08609e"], ["RE/35", "Tormenta", "#284281"], ["RE/36", "Sunami", "#1a1819"], ["RE/109", "Stratus", "#b1c8d8"], ["RE/110", "Cirrus", "#5e849f"], ["RE/111", "Nimbos", "#346785"], ["RE/112", "Hurakan", "#005373"], ["RE/113", "Tornado", "#7ab3c7"], ["RE/39", "Marea", "#009dc1"], ["RE/38", "Tifon", "#007b9f"], ["RE/37", "Bendabal", "#283f6b"], ["RE/114", "Verano", "#00a9d3"], ["RE/77", "Ballena", "#008bac"], ["RE/78", "Tempestad", "#007798"], ["RE/164", "Kraken", "#096083"], ["RE/180", "Avestruz", "#f0c9dd"], ["RE/181", "Lechon", "#df9dc1"], ["RE/182", "Canguro", "#983d71"], ["RE/183", "Armadillo", "#700f44"], ["RE/184", "Jabali", "#4f062b"]
+        ]},
+        { title: "Translucidos", colors: [
+          ["RE/200", "Amatista", "#941b82"], ["RE/201", "Rubi", "#e62f2f"], ["RE/202", "Lava", "#f7a32e"], ["RE/203", "Ambar", "#ffde26"], ["RE/204", "Jade", "#94c67e"], ["RE/205", "Zafiro", "#00a5d3"], ["RE/206", "Diamante", "#fffeff"], ["RE/207", "Obsidiana", "#010001"], ["RE/208", "Sepia", "#89612b"], ["RE/900", "Barniz transparente brillante", "#eaeaeb"]
+        ]}
+      ];
+      const flatColors = colorCatalog.flatMap((group) => group.colors.map(([code, name, hex]) => ({ code, name, hex, group: group.title })));
+      const productCatalog = {
+        mate: {
+          name: "360 Mate 400 ml",
+          image: "https://static.wixstatic.com/media/e2d371_91a80413b5ce47ba953f176812712991~mv2.png/v1/fill/w_326,h_840,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/360%20crop%20can%20only%202019.png",
+          colors: flatColors.filter((color) => color.code !== "RE/900").slice(0, 125).map((color) => color.code)
+        },
+        brillo: {
+          name: "360 Brillo 400 ml",
+          image: "https://static.wixstatic.com/media/e2d371_8e7bbb98a2174b41a1b2f8de6e923bfb~mv2.png/v1/fill/w_344,h_896,al_c,q_85,usm_0.66_1.00_0.01,enc_avif,quality_auto/360%20crop%20can%20gloss%2001.png",
+          colors: flatColors.map((color) => color.code)
+        },
+        "alta-presion": {
+          name: "720 750 ml",
+          image: "https://static.wixstatic.com/media/e2d371_5884d662869843feb66c113b91bc6b73.png/v1/fill/w_271,h_881,al_c,lg_1,q_85,enc_avif,quality_auto/e2d371_5884d662869843feb66c113b91bc6b73.png",
+          colors: ["RE/20", "RE/21", "RE/22", "RE/23", "RE/24", "RE/25", "RE/26", "RE/27", "RE/28", "RE/29", "RE/30", "RE/31", "RE/32", "RE/33", "RE/34", "RE/35", "RE/36", "RE/37", "RE/38", "RE/39", "RE/50", "RE/52", "RE/55", "RE/56", "RE/57", "RE/70", "RE/72", "RE/73", "RE/75", "RE/76", "RE/80", "RE/82", "RE/88", "RE/90", "RE/91", "RE/95"]
+        },
+        micro: {
+          name: "360 Micro 30 ml",
+          image: "https://static.wixstatic.com/media/e2d371_e553f12884814542acc4c6432bac324c.png/v1/fill/w_141,h_266,al_c,lg_1,q_85,enc_avif,quality_auto/e2d371_e553f12884814542acc4c6432bac324c.png",
+          colors: ["RE/20", "RE/21", "RE/22", "RE/24", "RE/25", "RE/26", "RE/30", "RE/31", "RE/32", "RE/40", "RE/41", "RE/42", "RE/43", "RE/44", "RE/50", "RE/52", "RE/55", "RE/60", "RE/61", "RE/65", "RE/80", "RE/90", "RE/95", "RE/200", "RE/201", "RE/203", "RE/205"]
+        }
+      };
+
+      renderCatalogColors();
+      resetColorSelection();
+
+      function renderCatalogColors() {
+        const chart = document.querySelector("#catalogColorChart");
+        if (!chart) return;
+
+        colorCatalog.forEach((group) => {
+          const column = document.createElement("section");
+          column.className = "real-color-column";
+
+          const title = document.createElement("h3");
+          title.textContent = group.title;
+          column.appendChild(title);
+
+          group.colors.forEach(([code, name, hex]) => {
+            const swatch = document.createElement("div");
+            swatch.className = "real-color-swatch";
+            swatch.dataset.colorCode = code;
+            swatch.dataset.colorName = name;
+            swatch.dataset.colorHex = hex;
+            swatch.style.backgroundColor = hex;
+            swatch.style.setProperty("--swatch", hex);
+            swatch.tabIndex = 0;
+            swatch.setAttribute("role", "button");
+            swatch.setAttribute("aria-label", `${code} ${name}`);
+            swatch.setAttribute("aria-pressed", "false");
+
+            const rgb = hexToRgb(hex);
+            const luminance = rgb ? (0.2126 * rgb[0] + 0.7152 * rgb[1] + 0.0722 * rgb[2]) / 255 : 1;
+            if (luminance < 0.47) swatch.classList.add("is-dark");
+
+            swatch.innerHTML = `<span>${code}</span><strong>${name}</strong><button type="button" class="quick-color-add">Agregar lata</button>`;
+            column.appendChild(swatch);
+          });
+
+          chart.appendChild(column);
+        });
+      }
+
+      function hexToRgb(hex) {
+        const normalized = hex.replace("#", "");
+        if (normalized.length !== 6) return null;
+        return [0, 2, 4].map((index) => parseInt(normalized.slice(index, index + 2), 16));
+      }
+
+      function updateProductSelection(productId) {
+        selectedProductId = productId;
+        selectedColor = null;
+
+        const product = productCatalog[selectedProductId];
+        const available = new Set(product.colors);
+        document.querySelector(".catalog-page")?.classList.add("has-selected-product");
+        document.querySelector("#selectedProductLabel").textContent = product.name;
+        document.querySelector("#selectedColorLabel").textContent = `${available.size} colores disponibles. Selecciona uno.`;
+        closeOrderPanel();
+        const productImage = document.querySelector("#selectedProductImage");
+        productImage.src = product.image;
+        productImage.alt = product.name;
+        productImage.hidden = false;
+        document.querySelector("#configuredAddCart").disabled = true;
+
+        document.querySelectorAll("[data-product-card]").forEach((card) => {
+          card.classList.toggle("is-selected", card.dataset.productCard === selectedProductId);
+        });
+
+        document.querySelectorAll(".real-color-swatch").forEach((swatch) => {
+          const isAvailable = available.has(swatch.dataset.colorCode);
+          swatch.setAttribute("aria-disabled", String(!isAvailable));
+          swatch.tabIndex = isAvailable ? 0 : -1;
+          swatch.classList.toggle("is-unavailable", !isAvailable);
+          swatch.classList.remove("is-selected");
+          swatch.setAttribute("aria-pressed", "false");
+        });
+      }
+
+      function resetColorSelection() {
+        selectedProductId = null;
+        selectedColor = null;
+
+        document.querySelector(".catalog-page")?.classList.remove("has-selected-product");
+        document.querySelector("#selectedProductLabel").textContent = "Selecciona una lata";
+        document.querySelector("#selectedColorLabel").textContent = "Todos los colores visibles. Elige primero un modelo para validar disponibilidad.";
+        closeOrderPanel();
+        const productImage = document.querySelector("#selectedProductImage");
+        productImage.removeAttribute("src");
+        productImage.alt = "";
+        productImage.hidden = true;
+        document.querySelector("#configuredAddCart").disabled = true;
+
+        document.querySelectorAll("[data-product-card]").forEach((card) => {
+          card.classList.remove("is-selected");
+        });
+
+        document.querySelectorAll(".real-color-swatch").forEach((swatch) => {
+          swatch.setAttribute("aria-disabled", "false");
+          swatch.tabIndex = 0;
+          swatch.classList.remove("is-unavailable", "is-selected");
+          swatch.setAttribute("aria-pressed", "false");
+        });
+      }
+
+      document.querySelectorAll("[data-select-product]").forEach((button) => {
+        button.addEventListener("click", () => {
+          updateProductSelection(button.dataset.selectProduct);
+          document.querySelector("#colores")?.scrollIntoView({ behavior: "smooth", block: "start" });
+        });
+      });
+
+      document.querySelector("#catalogColorChart")?.addEventListener("click", (event) => {
+        const swatch = event.target.closest(".real-color-swatch");
+        if (!swatch || swatch.getAttribute("aria-disabled") === "true") return;
+        if (!selectedProductId) {
+          document.querySelector("#selectedColorLabel").textContent = "Primero elige una lata para relacionar este color.";
+          return;
+        }
+
+        selectedColor = {
+          code: swatch.dataset.colorCode,
+          name: swatch.dataset.colorName,
+          hex: swatch.dataset.colorHex
+        };
+
+        document.querySelectorAll(".real-color-swatch").forEach((node) => {
+          node.classList.toggle("is-selected", node === swatch);
+          node.setAttribute("aria-pressed", node === swatch ? "true" : "false");
+        });
+
+        document.querySelector("#selectedColorLabel").textContent = `${selectedColor.code} ${selectedColor.name}`;
+        document.querySelector("#configuredAddCart").disabled = false;
+        openOrderPanel(swatch);
+      });
+
+      document.querySelector("#catalogColorChart")?.addEventListener("keydown", (event) => {
+        if (event.key !== "Enter" && event.key !== " ") return;
+        const swatch = event.target.closest(".real-color-swatch");
+        if (!swatch) return;
+        event.preventDefault();
+        swatch.click();
+      });
+
+      document.querySelector("#configuredAddCart")?.addEventListener("click", () => {
+        addConfiguredCan();
+      });
+
+      document.querySelector("#panelAddCart")?.addEventListener("click", () => {
+        addConfiguredCan();
+      });
+
+      document.querySelector(".order-panel-close")?.addEventListener("click", () => {
+        closeOrderPanel();
+      });
+
+      document.querySelector("#qtyMinus")?.addEventListener("click", () => {
+        selectedQuantity = Math.max(1, selectedQuantity - 1);
+        updateQuantityUI();
+      });
+
+      document.querySelector("#qtyPlus")?.addEventListener("click", () => {
+        selectedQuantity = Math.min(99, selectedQuantity + 1);
+        updateQuantityUI();
+      });
+
+      function openOrderPanel(sourceSwatch) {
+        if (!selectedProductId || !selectedColor) return;
+
+        const product = productCatalog[selectedProductId];
+        document.querySelector("#orderPanelImage").src = product.image;
+        document.querySelector("#orderPanelImage").alt = product.name;
+        document.querySelector("#orderPanelProduct").textContent = product.name;
+        document.querySelector("#orderPanelColor").textContent = `${selectedColor.code} ${selectedColor.name}`;
+        document.querySelector("#orderPanelSwatch").style.setProperty("--swatch", selectedColor.hex);
+        selectedQuantity = 1;
+        updateQuantityUI();
+        document.querySelector("#colorOrderPanel")?.classList.add("is-visible");
+        sourceSwatch?.scrollIntoView({ block: "nearest", inline: "nearest" });
+      }
+
+      function closeOrderPanel() {
+        document.querySelector("#colorOrderPanel")?.classList.remove("is-visible");
+      }
+
+      function updateQuantityUI() {
+        document.querySelector("#qtyValue").textContent = selectedQuantity;
+      }
+
+      function addConfiguredCan(sourceSwatch = document.querySelector(".real-color-swatch.is-selected")) {
+        if (!selectedColor) return;
+        const product = productCatalog[selectedProductId];
+        const units = selectedQuantity === 1 ? "1 lata" : `${selectedQuantity} latas`;
+        window.ShopCart?.addItem({
+          id: `${selectedProductId}-${selectedColor.code}`,
+          name: product.name,
+          meta: `${selectedColor.code} ${selectedColor.name}`,
+          image: product.image,
+          colorHex: selectedColor.hex,
+          qty: selectedQuantity
+        });
+        showCatalogToast(`${units} - ${product.name} - ${selectedColor.code} ${selectedColor.name}`);
+        const button = document.querySelector("#configuredAddCart");
+        if (button) {
+          button.textContent = "Lata agregada";
+          window.setTimeout(() => {
+            button.textContent = "Agregar lata configurada";
+          }, 900);
+        }
+      }
+
+      function showCatalogToast(message) {
+        const toast = document.querySelector("#catalogToast");
+        if (!toast) return;
+
+        toast.innerHTML = `
+          <i data-lucide="check" aria-hidden="true"></i>
+          <div>
+            <strong>Producto agregado</strong>
+            <span>${message}</span>
+          </div>
+          <button type="button" class="toast-close" aria-label="Cerrar notificacion">
+            <i data-lucide="x" aria-hidden="true"></i>
+          </button>
+        `;
+        toast.classList.add("is-visible");
+        window.lucide?.createIcons();
+        toast.querySelector(".toast-close")?.addEventListener("click", () => {
+          toast.classList.remove("is-visible");
+        });
+        window.clearTimeout(toast.hideTimer);
+        toast.hideTimer = window.setTimeout(() => {
+          toast.classList.remove("is-visible");
+        }, 2600);
+      }
+
+      document.querySelectorAll("[data-add-cart]").forEach((button) => {
+        const originalLabel = button.textContent;
+        button.addEventListener("click", () => {
+          const card = button.closest(".catalog-item");
+          const name = card?.querySelector("h3")?.textContent.trim() || "Producto 360";
+          const meta = card?.querySelector("p")?.textContent.trim() || "Catalogo 360";
+          const image = card?.querySelector("img")?.src || "";
+
+          window.ShopCart?.addItem({
+            id: name.toLowerCase().replace(/[^a-z0-9]+/g, "-"),
+            name,
+            meta,
+            image,
+            qty: 1
+          });
+
+          showCatalogToast(name);
+          button.textContent = "Agregado";
+          window.setTimeout(() => {
+            button.textContent = originalLabel;
+          }, 900);
+        });
+      });
+
+      if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        import("https://cdn.jsdelivr.net/npm/motion@12/+esm")
+          .then(({ animate, inView, stagger }) => {
+            animate(".catalog-header", { opacity: [0, 1], y: [-16, 0] }, { duration: 0.55, easing: "ease-out" });
+            animate(".catalog-hero h1, .catalog-hero p", { opacity: [0, 1], y: [24, 0] }, { delay: stagger(0.12, { start: 0.1 }), duration: 0.65, easing: "ease-out" });
+            animate(".cart-status", { opacity: [0, 1], scale: [0.94, 1] }, { duration: 0.42, delay: 0.35, easing: "ease-out" });
+
+            document.querySelectorAll(".catalog-item, .real-color-swatch").forEach((node) => {
+              node.addEventListener("pointerenter", () => {
+                if (node.classList.contains("real-color-swatch")) {
+                  animate(node, { scaleX: 1.01 }, { duration: 0.12, easing: "ease-out" });
+                  return;
+                }
+
+                animate(node, { y: -4, scale: 1.012 }, { duration: 0.12, easing: "ease-out" });
+              });
+              node.addEventListener("pointerleave", () => {
+                if (node.classList.contains("real-color-swatch")) {
+                  animate(node, { scaleX: 1 }, { duration: 0.14, easing: "ease-out" });
+                  return;
+                }
+
+                animate(node, { y: 0, scale: 1 }, { duration: 0.14, easing: "ease-out" });
+              });
+            });
+
+            document.querySelectorAll("[data-add-cart]").forEach((button) => {
+              button.addEventListener("click", () => {
+                flyToCart(button, animate);
+                animate(button, { scale: [1, 0.94, 1] }, { duration: 0.24, easing: "ease-out" });
+                animate(".cart-status", { scale: [1, 1.12, 0.98, 1] }, { duration: 0.42, easing: "ease-out" });
+              });
+            });
+
+            document.querySelector("#configuredAddCart")?.addEventListener("click", () => {
+              const selectedSwatch = document.querySelector(".real-color-swatch.is-selected");
+              flyToCart(selectedSwatch || document.querySelector("#configuredAddCart"), animate);
+              animate("#configuredAddCart", { scale: [1, 0.94, 1] }, { duration: 0.24, easing: "ease-out" });
+              animate(".cart-status", { scale: [1, 1.12, 0.98, 1] }, { duration: 0.42, easing: "ease-out" });
+            });
+
+            document.querySelector("#panelAddCart")?.addEventListener("click", () => {
+              const selectedSwatch = document.querySelector(".real-color-swatch.is-selected");
+              flyToCart(selectedSwatch || document.querySelector("#panelAddCart"), animate);
+              animate("#panelAddCart", { scale: [1, 0.94, 1] }, { duration: 0.24, easing: "ease-out" });
+              animate(".cart-status", { scale: [1, 1.12, 0.98, 1] }, { duration: 0.42, easing: "ease-out" });
+            });
+
+            document.querySelector("#catalogColorChart")?.addEventListener("click", (event) => {
+              const quickButton = event.target.closest(".quick-color-add");
+              if (!quickButton) return;
+              const selectedSwatch = event.target.closest(".real-color-swatch");
+              animate(quickButton, { scale: [1, 0.92, 1] }, { duration: 0.24, easing: "ease-out" });
+            });
+
+            inView(".catalog-band", ({ target }) => {
+              animate(target.querySelectorAll(".catalog-item, .palette-row, .real-color-column"), { opacity: [0, 1], y: [22, 0] }, { delay: stagger(0.05), duration: 0.48, easing: "ease-out" });
+            }, { margin: "0px 0px -18% 0px" });
+          })
+          .catch(() => {});
+      }
+
+      function flyToCart(trigger, animate) {
+        const cart = document.querySelector(".cart-status");
+        if (!cart) return;
+
+        const source = trigger.closest(".catalog-item")?.querySelector("img") || trigger;
+        const sourceRect = source.getBoundingClientRect();
+        const cartRect = cart.getBoundingClientRect();
+        const flyer = source.tagName === "IMG" ? document.createElement("img") : document.createElement("span");
+
+        flyer.className = source.tagName === "IMG" ? "basket-flyer image" : "basket-flyer swatch";
+
+        if (source.tagName === "IMG") {
+          flyer.src = source.src;
+          flyer.alt = "";
+        } else {
+          flyer.style.setProperty("--swatch", trigger.style.getPropertyValue("--swatch") || "#d80d0d");
+        }
+
+        const size = source.tagName === "IMG" ? 72 : 34;
+        const startX = sourceRect.left + sourceRect.width / 2 - size / 2;
+        const startY = sourceRect.top + sourceRect.height / 2 - size / 2;
+        const endX = cartRect.left + cartRect.width / 2 - size / 2;
+        const endY = cartRect.top + cartRect.height / 2 - size / 2;
+        const travelX = endX - startX;
+        const travelY = endY - startY;
+        const arcX = travelX * 0.55;
+        const arcY = Math.min(-120, travelY * 0.35 - 80);
+
+        Object.assign(flyer.style, {
+          left: `${startX}px`,
+          top: `${startY}px`,
+          width: `${size}px`,
+          height: `${size}px`,
+          transform: "translate3d(0, 0, 0)"
+        });
+
+        document.body.appendChild(flyer);
+
+        animate(flyer, {
+          x: [0, arcX, travelX],
+          y: [0, arcY, travelY],
+          scale: [1, 0.9, 0.22],
+          rotate: [0, -12, 18],
+          opacity: [1, 1, 0]
+        }, { duration: 0.72, easing: "ease-in-out" });
+
+        window.setTimeout(() => flyer.remove(), 760);
+      }
+    </script>
+  </body>
+</html>
